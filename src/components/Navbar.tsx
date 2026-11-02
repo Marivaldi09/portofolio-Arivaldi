@@ -40,8 +40,12 @@ export default function Navbar() {
             href="#"
             className="flex items-center gap-2.5 group focus:outline-none"
           >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-violet-600 to-cyan-400 flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition-transform">
-              {portfolioData.personal.name.slice(0, 1)}
+            <div className="relative w-10 h-10 rounded-xl overflow-hidden border border-slate-700/80 shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform bg-slate-900">
+              <img
+                src="/profile.jpg"
+                alt={portfolioData.personal.name}
+                className="w-full h-full object-cover object-top"
+              />
             </div>
             <div className="flex flex-col">
               <span className="font-semibold text-white tracking-tight group-hover:text-indigo-400 transition-colors">

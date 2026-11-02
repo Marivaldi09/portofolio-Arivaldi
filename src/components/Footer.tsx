@@ -1,8 +1,8 @@
 "use client";
 
 import { portfolioData } from "@/data/portfolio";
-import { Mail, Heart } from "lucide-react";
-import { GithubIcon, LinkedinIcon } from "@/components/Icons";
+import { Mail } from "lucide-react";
+import { GithubIcon, LinkedinIcon, InstagramIcon } from "@/components/Icons";
 
 export default function Footer() {
   const { personal } = portfolioData;
@@ -39,6 +39,17 @@ export default function Footer() {
             >
               <LinkedinIcon className="w-4 h-4" />
             </a>
+            {personal.socialLinks.instagram && (
+              <a
+                href={personal.socialLinks.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-2.5 rounded-lg bg-slate-900 border border-slate-800 hover:text-white hover:border-slate-700 transition-colors"
+                aria-label="Instagram"
+              >
+                <InstagramIcon className="w-4 h-4" />
+              </a>
+            )}
             <a
               href={`mailto:${personal.email}`}
               className="p-2.5 rounded-lg bg-slate-900 border border-slate-800 hover:text-white hover:border-slate-700 transition-colors"
