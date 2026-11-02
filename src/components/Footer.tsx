@@ -8,24 +8,24 @@ export default function Footer() {
   const { personal } = portfolioData;
 
   return (
-    <footer className="border-t border-cyan-950 bg-[#03131a] py-12">
+    <footer className="border-t border-slate-200 bg-white py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex flex-col items-center md:items-start text-center md:text-left">
-            <span className="text-lg font-bold text-white">
+            <span className="text-lg font-bold text-slate-900">
               {personal.name}
             </span>
-            <p className="text-xs text-cyan-200/70 mt-1 max-w-sm">
+            <p className="text-xs text-slate-500 mt-1 max-w-sm">
               {personal.headline}
             </p>
           </div>
 
-          <div className="flex items-center gap-3 text-slate-300">
+          <div className="flex items-center gap-3 text-slate-700">
             <a
               href={personal.socialLinks.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2.5 rounded-full bg-[#062431] border border-cyan-900/40 hover:bg-white hover:text-[#041922] transition-colors"
+              className="p-2.5 rounded-full bg-slate-100 hover:bg-slate-900 hover:text-white transition-colors border border-slate-200"
               aria-label="GitHub"
             >
               <GithubIcon className="w-4 h-4" />
@@ -34,7 +34,7 @@ export default function Footer() {
               href={personal.socialLinks.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2.5 rounded-full bg-[#062431] border border-cyan-900/40 hover:bg-white hover:text-[#041922] transition-colors"
+              className="p-2.5 rounded-full bg-slate-100 hover:bg-slate-900 hover:text-white transition-colors border border-slate-200"
               aria-label="LinkedIn"
             >
               <LinkedinIcon className="w-4 h-4" />
@@ -44,7 +44,7 @@ export default function Footer() {
                 href={personal.socialLinks.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2.5 rounded-full bg-[#062431] border border-cyan-900/40 hover:bg-white hover:text-[#041922] transition-colors"
+                className="p-2.5 rounded-full bg-slate-100 hover:bg-slate-900 hover:text-white transition-colors border border-slate-200"
                 aria-label="Instagram"
               >
                 <InstagramIcon className="w-4 h-4" />
@@ -52,7 +52,7 @@ export default function Footer() {
             )}
             <a
               href={`mailto:${personal.email}`}
-              className="p-2.5 rounded-full bg-[#062431] border border-cyan-900/40 hover:bg-white hover:text-[#041922] transition-colors"
+              className="p-2.5 rounded-full bg-slate-100 hover:bg-slate-900 hover:text-white transition-colors border border-slate-200"
               aria-label="Email"
             >
               <Mail className="w-4 h-4" />
@@ -60,7 +60,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 pt-8 border-t border-cyan-950 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cyan-200/60 text-center">
+        <div className="mt-8 pt-8 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 text-center">
           <p>© 2026 {personal.name}. Hak Cipta Dilindungi.</p>
           <p className="flex items-center gap-1 justify-center">
             Dibuat dengan Next.js & Tailwind CSS
