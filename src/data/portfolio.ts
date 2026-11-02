@@ -60,7 +60,7 @@ export const portfolioData = {
   },
 
   stats: [
-    { label: "IPK / GPA", value: "3.16 / 4.00" },
+    { label: "Status", value: "Fresh Graduate" },
     { label: "Proyek Selesai", value: "12+" },
     { label: "Sertifikasi", value: "5+" },
     { label: "Jam Koding", value: "800+" },
@@ -196,7 +196,6 @@ export const portfolioData = {
       degree: "Sarjana Komputer (S.Kom)",
       major: "Teknik Informatika",
       period: "2020 - 2024",
-      gpa: "3.85 / 4.00 (Cumlaude)",
       achievements: [
         "Penerima Beasiswa Prestasi Akademik",
         "Juara 2 Kompetisi Web Development Tingkat Universitas (2023)",

@@ -45,15 +45,9 @@ export default function Education() {
                       </span>
                     </div>
 
-                    <h4 className="text-base font-bold text-slate-900 mb-2">
+                    <h4 className="text-base font-bold text-slate-900 mb-3">
                       {edu.institution}
                     </h4>
-
-                    {edu.gpa && (
-                      <div className="inline-block px-3 py-1 rounded-full bg-cyan-50 text-cyan-800 text-xs font-bold border border-cyan-200 mb-3">
-                        IPK: {edu.gpa}
-                      </div>
-                    )}
 
                     {edu.achievements && edu.achievements.length > 0 && (
                       <ul className="space-y-1.5 mt-2">
