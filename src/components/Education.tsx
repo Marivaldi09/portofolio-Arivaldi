@@ -5,17 +5,17 @@ export default function Education() {
   const { education, certifications } = portfolioData;
 
   return (
-    <section id="edukasi" className="py-20 relative bg-slate-900/30">
+    <section id="edukasi" className="py-20 relative bg-[#03131a]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="flex flex-col items-center text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-semibold text-emerald-400 mb-3 uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-xs font-bold text-cyan-300 mb-3 uppercase tracking-wider">
             Pendidikan & Sertifikasi
           </div>
-          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-white mb-4">
             Riwayat Pendidikan & Lisensi Profesional
           </h2>
-          <p className="text-slate-400 max-w-2xl text-base sm:text-lg">
+          <p className="text-cyan-100/70 max-w-2xl text-base sm:text-lg">
             Landasan akademis dan sertifikasi kredibel yang memperkuat kompetensi teknis saya.
           </p>
         </div>
@@ -24,22 +24,22 @@ export default function Education() {
           {/* Education Timeline */}
           <div className="lg:col-span-6 space-y-6">
             <div className="flex items-center gap-2.5 mb-2">
-              <GraduationCap className="w-5 h-5 text-indigo-400" />
+              <GraduationCap className="w-5 h-5 text-cyan-300" />
               <h3 className="text-xl font-bold text-white">Edukasi Formal</h3>
             </div>
 
-            <div className="relative border-l border-slate-800 pl-6 space-y-8">
+            <div className="relative border-l border-cyan-900/60 pl-6 space-y-8">
               {education.map((edu, idx) => (
                 <div key={idx} className="relative group">
                   {/* Timeline dot */}
-                  <span className="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-indigo-500 border-4 border-slate-950 group-hover:scale-125 transition-transform" />
+                  <span className="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-cyan-400 border-4 border-[#03131a] group-hover:scale-125 transition-transform" />
 
-                  <div className="p-5 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-slate-700 transition-all">
+                  <div className="p-6 rounded-2xl bg-[#062431]/70 border border-cyan-900/40 hover:border-cyan-400/40 transition-all">
                     <div className="flex items-center justify-between gap-2 mb-1 flex-wrap">
-                      <span className="text-sm font-semibold text-indigo-400">
+                      <span className="text-sm font-bold text-cyan-300">
                         {edu.degree} - {edu.major}
                       </span>
-                      <span className="text-xs text-slate-400 flex items-center gap-1">
+                      <span className="text-xs text-cyan-200/70 flex items-center gap-1 font-medium">
                         <Calendar className="w-3.5 h-3.5" />
                         {edu.period}
                       </span>
@@ -50,7 +50,7 @@ export default function Education() {
                     </h4>
 
                     {edu.gpa && (
-                      <div className="inline-block px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 text-xs font-medium border border-emerald-500/20 mb-3">
+                      <div className="inline-block px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-200 text-xs font-bold border border-cyan-500/20 mb-3">
                         IPK: {edu.gpa}
                       </div>
                     )}
@@ -60,9 +60,9 @@ export default function Education() {
                         {edu.achievements.map((item, i) => (
                           <li
                             key={i}
-                            className="flex items-start gap-2 text-xs text-slate-300"
+                            className="flex items-start gap-2 text-xs text-slate-200"
                           >
-                            <CheckCircle2 className="w-3.5 h-3.5 text-indigo-400 shrink-0 mt-0.5" />
+                            <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400 shrink-0 mt-0.5" />
                             <span>{item}</span>
                           </li>
                         ))}
@@ -77,7 +77,7 @@ export default function Education() {
           {/* Certifications Grid */}
           <div className="lg:col-span-6 space-y-6">
             <div className="flex items-center gap-2.5 mb-2">
-              <Award className="w-5 h-5 text-emerald-400" />
+              <Award className="w-5 h-5 text-teal-300" />
               <h3 className="text-xl font-bold text-white">Sertifikasi & Lisensi</h3>
             </div>
 
@@ -85,14 +85,14 @@ export default function Education() {
               {certifications.map((cert, idx) => (
                 <div
                   key={idx}
-                  className="p-5 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-slate-700 transition-all flex flex-col justify-between"
+                  className="p-5 rounded-2xl bg-[#062431]/70 border border-cyan-900/40 hover:border-cyan-400/40 transition-all flex flex-col justify-between"
                 >
                   <div className="flex items-start justify-between gap-4 mb-2">
                     <div>
-                      <h4 className="text-base font-bold text-white hover:text-indigo-300 transition-colors">
+                      <h4 className="text-base font-bold text-white hover:text-cyan-300 transition-colors">
                         {cert.title}
                       </h4>
-                      <p className="text-xs text-slate-400">
+                      <p className="text-xs text-cyan-200/70">
                         {cert.issuer} • Diterbitkan {cert.issueDate}
                       </p>
                     </div>
@@ -102,7 +102,7 @@ export default function Education() {
                         href={cert.credentialUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors shrink-0"
+                        className="p-2 rounded-lg bg-[#083042] hover:bg-cyan-500 hover:text-[#041922] text-slate-200 transition-all shrink-0"
                         title="Lihat Sertifikat"
                       >
                         <ExternalLink className="w-4 h-4" />
@@ -110,11 +110,11 @@ export default function Education() {
                     )}
                   </div>
 
-                  <div className="flex flex-wrap gap-1.5 mt-3 pt-3 border-t border-slate-800/60">
+                  <div className="flex flex-wrap gap-1.5 mt-3 pt-3 border-t border-cyan-900/40">
                     {cert.skills.map((s, i) => (
                       <span
                         key={i}
-                        className="text-xs px-2 py-0.5 rounded-md bg-slate-800 text-slate-300"
+                        className="text-xs px-2.5 py-0.5 rounded-full bg-[#041922] text-cyan-200 border border-cyan-950 font-medium"
                       >
                         {s}
                       </span>
@@ -129,4 +129,3 @@ export default function Education() {
     </section>
   );
 }
-
