@@ -2,14 +2,97 @@
 
 import { useState } from "react";
 import { portfolioData, Project } from "@/data/portfolio";
-import { ExternalLink, Check } from "lucide-react";
+import { ExternalLink, Check, ChevronLeft, ChevronRight } from "lucide-react";
 import { GithubIcon } from "@/components/Icons";
+
+function ProjectImageGallery({ project }: { project: Project }) {
+  const images = [project.image, ...(project.extraImages ?? [])];
+  const [current, setCurrent] = useState(0);
+
+  if (images.length === 1) {
+    return (
+      <div className="relative h-56 sm:h-64 w-full overflow-hidden bg-slate-100">
+        <img
+          src={images[0]}
+          alt={project.title}
+          className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+          loading="lazy"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent opacity-60" />
+        <span className="absolute top-4 right-4 px-3.5 py-1 rounded-full text-xs font-bold bg-white/95 text-slate-900 shadow-sm">
+          {project.category}
+        </span>
+      </div>
+    );
+  }
+
+  return (
+    <div className="relative h-56 sm:h-64 w-full overflow-hidden bg-slate-100">
+      {images.map((src, idx) => (
+        <img
+          key={idx}
+          src={src}
+          alt={`${project.title} - foto ${idx + 1}`}
+          className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-500 ${
+            idx === current ? "opacity-100" : "opacity-0 pointer-events-none"
+          }`}
+          loading="lazy"
+        />
+      ))}
+      <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent opacity-60 pointer-events-none" />
+
+      <span className="absolute top-4 right-4 px-3.5 py-1 rounded-full text-xs font-bold bg-white/95 text-slate-900 shadow-sm z-10">
+        {project.category}
+      </span>
+
+      <button
+        type="button"
+        onClick={(e) => {
+          e.stopPropagation();
+          setCurrent((c) => (c - 1 + images.length) % images.length);
+        }}
+        className="absolute left-3 top-1/2 -translate-y-1/2 p-1.5 rounded-full bg-white/85 hover:bg-white text-slate-900 shadow transition-all z-10"
+        aria-label="Foto sebelumnya"
+      >
+        <ChevronLeft className="w-4 h-4" />
+      </button>
+      <button
+        type="button"
+        onClick={(e) => {
+          e.stopPropagation();
+          setCurrent((c) => (c + 1) % images.length);
+        }}
+        className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-full bg-white/85 hover:bg-white text-slate-900 shadow transition-all z-10"
+        aria-label="Foto berikutnya"
+      >
+        <ChevronRight className="w-4 h-4" />
+      </button>
+
+      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 z-10">
+        {images.map((_, idx) => (
+          <button
+            key={idx}
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              setCurrent(idx);
+            }}
+            className={`w-2 h-2 rounded-full transition-all ${
+              idx === current ? "bg-white scale-125" : "bg-white/50"
+            }`}
+            aria-label={`Foto ${idx + 1}`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export default function Projects() {
   const { projects } = portfolioData;
   const [activeCategory, setActiveCategory] = useState<string>("Semua");
 
-  const categories = ["Semua", "Web App", "Mobile / API", "Tugas Akhir / Riset"];
+  const categories = ["Semua", "Web App", "Tugas Akhir / Riset"];
 
   const filteredProjects =
     activeCategory === "Semua"
@@ -56,19 +139,8 @@ export default function Projects() {
               key={project.id}
               className="flex flex-col rounded-3xl bg-white border border-slate-200/90 hover:border-cyan-400 overflow-hidden shadow-md hover:shadow-xl transition-all group"
             >
-              {/* Project Image */}
-              <div className="relative h-56 sm:h-64 w-full overflow-hidden bg-slate-100">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
-                  loading="lazy"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent opacity-60" />
-                <span className="absolute top-4 right-4 px-3.5 py-1 rounded-full text-xs font-bold bg-white/95 text-slate-900 shadow-sm">
-                  {project.category}
-                </span>
-              </div>
+              {/* Project Image Gallery */}
+              <ProjectImageGallery project={project} />
 
               {/* Project Content */}
               <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
@@ -131,6 +203,10 @@ export default function Projects() {
                       <span>Live Demo</span>
                       <ExternalLink className="w-3.5 h-3.5" />
                     </a>
+                  )}
+
+                  {!project.githubUrl && !project.demoUrl && (
+                    <span className="text-xs text-slate-400 italic">Dokumentasi proyek &amp; penelitian</span>
                   )}
                 </div>
               </div>

@@ -5,6 +5,7 @@ export interface Project {
   category: "Web App" | "Mobile / API" | "Tugas Akhir / Riset";
   tags: string[];
   image: string;
+  extraImages?: string[];
   demoUrl?: string;
   githubUrl?: string;
   highlights: string[];
@@ -44,32 +45,33 @@ export interface SkillCategory {
 export const portfolioData = {
   personal: {
     name: "Muhammad Arivaldi",
-    headline: "Fresh Graduate Teknik Informatika | Junior Web Developer & Tech Enthusiast",
-    shortBio: "Lulusan baru dengan ketertarikan tinggi pada pembuatan aplikasi web modern, performa tinggi, dan pengalaman pengguna yang intuitif. Memiliki pemahaman kuat tentang React, Next.js, TypeScript, dan arsitektur RESTful API.",
-    location: "Karawang, Indonesia",
+    headline: "Fresh Graduate Teknik Informatika | Software Developer & AI Enthusiast",
+    shortBio:
+      "Lulusan baru Teknik Informatika Universitas Jenderal Achmad Yani dengan minat di bidang Software Development, Machine Learning, dan Artificial Intelligence. Berpengalaman mengembangkan aplikasi web menggunakan PHP, CodeIgniter 4, dan PostgreSQL, serta terlibat dalam penelitian Machine Learning.",
+    location: "Cilamaya Wetan, Karawang",
     status: "Tersedia untuk Kerja Penuh Waktu / Magang",
     statusAvailable: true,
     email: "m.arivaldi09@gmail.com",
     phone: "+628988988438",
     socialLinks: {
       github: "https://github.com/Marivaldi09",
-      linkedin: "https://linkedin.com/in/Muhammad Arivaldi",
+      linkedin: "https://linkedin.com/in/muhammad-arivaldi-118151250",
       instagram: "https://instagram.com/m4riv_ald",
     },
-    resumeUrl: "#", // User dapat menaruh link file PDF di folder public atau Google Drive
+    resumeUrl: "#", // Taruh file CV PDF di folder public/ lalu isi: "/cv.pdf"
   },
 
   stats: [
     { label: "Status", value: "Fresh Graduate" },
-    { label: "Proyek Selesai", value: "12+" },
+    { label: "Tahun Lulus", value: "2026" },
     { label: "Sertifikasi", value: "5+" },
-    { label: "Jam Koding", value: "800+" },
+    { label: "Proyek", value: "8+" },
   ],
 
   about: {
     longBio: [
-      "Halo! Saya Arivaldi, lulusan baru jurusan Teknik Informatika yang gemar memecahkan masalah melalui kode dan teknologi. Selama masa studi, saya aktif mengembangkan berbagai proyek web, baik tugas kuliah, kompetisi hackathon, hingga proyek pesanan lepas (freelance).",
-      "Saya memiliki etos kerja disiplin, rasa ingin tahu yang tinggi, dan kemampuan belajar hal baru dengan cepat. Saya selalu antusias untuk berkontribusi dalam tim engineering yang dinamis serta siap mengasah kemampuan teknis di industri teknologi.",
+      "Halo! Saya Arivaldi, lulusan baru Teknik Informatika Universitas Jenderal Achmad Yani yang gemar memecahkan masalah melalui kode dan teknologi. Selama masa studi, saya aktif mengembangkan berbagai proyek web, riset Machine Learning, hingga pengembangan sistem informasi nyata.",
+      "Saya memiliki minat kuat di bidang Software Development, Machine Learning, dan Artificial Intelligence. Saya terbiasa bekerja dalam tim, memiliki kemampuan analitis dan pemecahan masalah, serta selalu antusias belajar teknologi baru di industri.",
     ],
     strengths: [
       {
@@ -82,47 +84,44 @@ export const portfolioData = {
       },
       {
         title: "Kolaborasi Tim",
-        description: "Pengalaman berorganisasi dan proyek tim melatih komunikasi yang jelas dan tanggap.",
+        description: "Pengalaman organisasi dan proyek tim melatih komunikasi yang jelas dan tanggap.",
       },
       {
-        title: "Fokus pada Kualitas",
-        description: "Menulis kode yang bersih (clean code), teruji, responsif, dan mudah dipelihara.",
+        title: "Riset & AI",
+        description: "Terlibat aktif dalam penelitian Machine Learning dan Deep Learning untuk aplikasi nyata.",
       },
     ],
   },
 
   skills: [
     {
-      category: "Frontend Development",
+      category: "Bahasa Pemrograman",
       skills: [
-        { name: "React.js", level: "Mahir" },
-        { name: "Next.js", level: "Menengah" },
-        { name: "TypeScript", level: "Menengah" },
-        { name: "Tailwind CSS", level: "Mahir" },
-        { name: "HTML5 & Modern CSS", level: "Mahir" },
-        { name: "JavaScript (ES6+)", level: "Mahir" },
+        { name: "PHP", level: "Mahir" },
+        { name: "JavaScript", level: "Mahir" },
+        { name: "Python", level: "Menengah" },
+        { name: "Java", level: "Menengah" },
+        { name: "C / C++", level: "Dasar" },
       ],
     },
     {
-      category: "Backend & Database",
+      category: "Web & Database",
       skills: [
-        { name: "Node.js & Express", level: "Menengah" },
-        { name: "RESTful APIs", level: "Mahir" },
+        { name: "CodeIgniter 4", level: "Mahir" },
+        { name: "HTML & CSS", level: "Mahir" },
         { name: "PostgreSQL", level: "Menengah" },
         { name: "MySQL", level: "Menengah" },
-        { name: "Prisma ORM", level: "Menengah" },
-        { name: "Supabase / Firebase", level: "Menengah" },
+        { name: "Laragon", level: "Menengah" },
       ],
     },
     {
-      category: "Tools & DevOps Dasar",
+      category: "AI & Tools Lain",
       skills: [
-        { name: "Git & GitHub", level: "Mahir" },
-        { name: "VS Code", level: "Mahir" },
-        { name: "Postman", level: "Mahir" },
-        { name: "Figma (UI Slice)", level: "Menengah" },
-        { name: "Vercel / Netlify", level: "Mahir" },
-        { name: "Docker (Dasar)", level: "Dasar" },
+        { name: "Machine Learning / Deep Learning", level: "Menengah" },
+        { name: "Figma", level: "Menengah" },
+        { name: "Adobe Animate", level: "Menengah" },
+        { name: "Android Studio", level: "Dasar" },
+        { name: "Unity", level: "Dasar" },
       ],
     },
   ] as SkillCategory[],
@@ -130,155 +129,115 @@ export const portfolioData = {
   projects: [
     {
       id: "project-1",
-      title: "Sistem Manajemen Inventaris & POS Kampus",
-      description: "Aplikasi berbasis web untuk pencatatan stok barang, transaksi kasir instan, dan pelaporan keuangan bulanan dengan visualisasi grafik.",
+      title: "Sistem Web Seminar Nasional Informatika",
+      description:
+        "Sistem pengelolaan Seminar Nasional Informatika berbasis web yang menggantikan proses manual via email dan spreadsheet, dikembangkan bersama satu rekan (Kerja Praktik 2025).",
       category: "Web App",
-      tags: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL", "Prisma"],
-      image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=900&auto=format&fit=crop",
-      demoUrl: "https://contoh-pos-app.vercel.app",
-      githubUrl: "https://github.com/username/kampus-pos-system",
+      tags: ["PHP", "CodeIgniter 4", "PostgreSQL", "Midtrans", "Waterfall"],
+      image: "/project-seminar-1.jpg",
+      extraImages: ["/project-seminar-2.jpg"],
       highlights: [
-        "Mendukung otentikasi multi-role (Admin dan Kasir)",
-        "Fitur ekspor laporan transaksi harian ke PDF & Excel",
-        "Dashboard analitik penjualan real-time dengan chart responsif",
+        "Alur login pengguna, pengiriman abstrak & makalah peserta, penilaian reviewer, dan pengelolaan admin",
+        "Integrasi pembayaran online melalui Midtrans",
+        "Proses seminar menjadi lebih rapi, mudah dipantau, dan minim kesalahan data",
       ],
     },
     {
       id: "project-2",
-      title: "Platform Lowongan Magang Mahasiswa (InternHub)",
-      description: "Platform portal informasi lowongan magang terkurasi untuk mahasiswa dengan filter lokasi, jurusan, dan fitur bookmark lowongan.",
-      category: "Web App",
-      tags: ["React", "Node.js", "Express", "Tailwind CSS", "MongoDB"],
-      image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=900&auto=format&fit=crop",
-      demoUrl: "https://contoh-internhub.vercel.app",
-      githubUrl: "https://github.com/username/internhub-portal",
-      highlights: [
-        "Pencarian cepat dengan filter multi-kategori",
-        "Form lamaran instan yang terintegrasi pengiriman notifikasi email",
-        "Desain mobile-first yang dioptimalkan untuk browsing via smartphone",
-      ],
-    },
-    {
-      id: "project-3",
-      title: "RESTful API Layanan E-Commerce Microservice",
-      description: "Backend API yang mengelola otentikasi JWT, keranjang belanja, checkout transaksi, dan webhook payment gateway simulasi.",
-      category: "Mobile / API",
-      tags: ["Node.js", "Express.js", "JWT", "PostgreSQL", "Postman Documentation"],
-      image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=900&auto=format&fit=crop",
-      demoUrl: "https://documenter.getpostman.com",
-      githubUrl: "https://github.com/username/ecommerce-api-backend",
-      highlights: [
-        "Penerapan Rate Limiting dan sanitasi data untuk keamanan API",
-        "Dokumentasi API lengkap dan siap uji coba di Postman",
-        "Arsitektur MVC (Model-View-Controller) yang rapi dan modular",
-      ],
-    },
-    {
-      id: "project-4",
-      title: "Analisis Sentimen Opini Publik Menggunakan NLP (Skripsi/TA)",
-      description: "Penelitian skripsi untuk mengklasifikasikan sentimen ulasan publik terhadap kebijakan transportasi publik berbasis model Naive Bayes dan SVM.",
+      title: "Klasifikasi Nyamuk Anopheles — Deep Learning (Skripsi)",
+      description:
+        "Penelitian skripsi untuk mengklasifikasikan spesies nyamuk Anopheles berdasarkan suara kepakan sayap menggunakan model Deep Learning.",
       category: "Tugas Akhir / Riset",
-      tags: ["Python", "Flask", "Scikit-Learn", "NLTK", "Chart.js"],
-      image: "https://images.unsplash.com/photo-1518186285589-2f7649de83e0?q=80&w=900&auto=format&fit=crop",
-      demoUrl: "https://contoh-nlp-sentimen.vercel.app",
-      githubUrl: "https://github.com/username/skripsi-analisis-sentimen",
+      tags: ["Python", "Deep Learning", "Machine Learning", "Audio Classification"],
+      image: "/project-skripsi.jpg",
       highlights: [
-        "Mencapai akurasi klasifikasi sebesar 91.4% dengan evaluasi Confusion Matrix",
-        "Membangun dashboard visualisasi hasil scrapping dan preprocessing teks",
-        "Dipublikasikan dalam prosiding seminar nasional kampus",
+        "Klasifikasi berbasis sinyal audio suara kepakan sayap nyamuk",
+        "Menggunakan arsitektur Deep Learning untuk pengenalan pola suara",
+        "Berpotensi diaplikasikan dalam sistem deteksi dini wabah malaria",
       ],
     },
   ] as Project[],
 
   education: [
     {
-      institution: "Universitas Indonesia / Universitas Negeri",
+      institution: "Universitas Jenderal Achmad Yani (Unjani)",
       degree: "Sarjana Komputer (S.Kom)",
       major: "Teknik Informatika",
-      period: "2020 - 2024",
+      period: "2022 - 2026",
       achievements: [
-        "Penerima Beasiswa Prestasi Akademik",
-        "Juara 2 Kompetisi Web Development Tingkat Universitas (2023)",
-        "Koordinator Asisten Laboratorium Pemrograman Web (2022 - 2023)",
+        "Mata kuliah relevan: Pengenalan Pola, Pengolahan Citra Digital, Machine Learning, Animasi Komputer, Grafika Komputer, Agen Cerdas, Algoritma Genetika, Teori Game, Basis Data, serta Analisis dan Perancangan Perangkat Lunak",
       ],
-    },
-    {
-      institution: "SMA Negeri 1 / SMK Rekayasa Perangkat Lunak",
-      degree: "Pendidikan Menengah Atas",
-      major: "MIPA / RPL",
-      period: "2017 - 2020",
-      achievements: ["Juara Olimpiade Sains Komputer Tingkat Kota"],
     },
   ] as EducationItem[],
 
   certifications: [
     {
-      title: "Front-End Web Developer Expert",
-      issuer: "Dicoding Indonesia (Kemenpora/Google Partner)",
+      title: "Student Developer Initiative",
+      issuer: "Program Pengembangan Developer",
       issueDate: "2024",
-      credentialUrl: "https://www.dicoding.com/certificates",
-      skills: ["Progressive Web Apps", "Web Performance Optimization", "Automated Testing"],
+      skills: ["Software Development", "Developer Tools", "Collaboration"],
     },
     {
-      title: "Meta Front-End Developer Professional Certificate",
-      issuer: "Coursera & Meta",
-      issueDate: "2023",
-      credentialUrl: "https://coursera.org",
-      skills: ["React", "UI/UX", "JavaScript Advanced", "Version Control"],
+      title: "Use Generative AI for Software Development",
+      issuer: "Program Sertifikasi AI",
+      issueDate: "2024",
+      skills: ["Generative AI", "AI-assisted Coding", "Prompt Engineering"],
     },
     {
-      title: "Responsive Web Design Certification",
-      issuer: "freeCodeCamp",
-      issueDate: "2023",
-      credentialUrl: "https://freecodecamp.org",
-      skills: ["HTML5", "CSS3", "Flexbox & Grid", "Accessibility (a11y)"],
+      title: "IBM Granite Models for Software Development",
+      issuer: "IBM",
+      issueDate: "2024",
+      skills: ["IBM Granite", "AI Models", "Software Development"],
     },
     {
-      title: "Belajar Dasar Pemrograman JavaScript",
-      issuer: "Dicoding Indonesia",
-      issueDate: "2022",
-      credentialUrl: "https://www.dicoding.com",
-      skills: ["OOP JavaScript", "Asynchronous Programming", "Node.js"],
+      title: "Next-Gen Admin",
+      issuer: "Program Sertifikasi IT",
+      issueDate: "2024",
+      skills: ["System Administration", "IT Management"],
+    },
+    {
+      title: "Unlocking Educational Potential With AI",
+      issuer: "Program Sertifikasi AI Edukasi",
+      issueDate: "2024",
+      skills: ["AI in Education", "EdTech", "Machine Learning"],
     },
   ] as CertificationItem[],
 
   experience: [
     {
-      role: "Junior Web Developer (Magang / Internship)",
-      companyOrOrg: "PT Teknologi Inovasi Nusantara",
+      role: "Information System Staff (Kerja Praktik)",
+      companyOrOrg: "Universitas Jenderal Achmad Yani (Unjani)",
       type: "Magang",
-      period: "Feb 2024 - Jun 2024",
-      location: "Jakarta (Hybrid)",
+      period: "Juli 2025 - Sekarang",
+      location: "Cimahi, Jawa Barat",
       responsibilities: [
-        "Mengembangkan dan memperbaiki komponen UI dashboard klien menggunakan React dan Tailwind CSS.",
-        "Mengintegrasikan lebih dari 15 endpoint REST API ke interface web dengan handling state yang mulus.",
-        "Meningkatkan skor performa Lighthouse halaman dari 68 menjadi 92 melalui optimasi gambar dan lazy loading.",
-        "Berpartisipasi dalam daily standup meeting dan alur kerja Agile/Scrum.",
+        "Membangun sistem web pengelolaan Seminar Nasional Informatika bersama satu rekan, menggantikan proses yang sebelumnya dikelola lewat email dan spreadsheet.",
+        "Mengerjakan alur utama sistem: login pengguna, pengiriman abstrak dan makalah oleh peserta, penilaian oleh reviewer, pengelolaan naskah oleh admin, dan pembayaran online melalui Midtrans.",
+        "Mengembangkan sistem dengan PHP (CodeIgniter 4) dan PostgreSQL menggunakan metode Waterfall, serta menguji seluruh fitur hingga berjalan sesuai rancangan.",
+        "Hasil: proses seminar menjadi lebih rapi, mudah dipantau, dan minim kesalahan data.",
       ],
     },
     {
-      role: "Ketua Divisi Media & Teknologi",
-      companyOrOrg: "Himpunan Mahasiswa Informatika (HMIF)",
+      role: "Staff Divisi Humas",
+      companyOrOrg: "Acara BAPKMO",
       type: "Organisasi",
-      period: "Jan 2022 - Des 2022",
-      location: "Kampus",
+      period: "2023",
+      location: "Kampus Unjani",
       responsibilities: [
-        "Memimpin tim beranggotakan 8 orang untuk mengelola website organisasi dan publikasi digital.",
-        "Menginisiasi pembuatan website pendaftaran seminar tahunan kampus yang berhasil melayani 1.200+ pendaftar.",
-        "Mengadakan pelatihan workshop pengenalan Git & GitHub untuk mahasiswa baru.",
+        "Menjadi staff divisi Hubungan Masyarakat pada acara BAPKMO kampus.",
+        "Mengelola komunikasi dan koordinasi antar peserta dan panitia acara.",
       ],
     },
     {
-      role: "Asisten Praktikum Pemrograman Web",
-      companyOrOrg: "Laboratorium Komputasi & Software",
-      type: "Proyek Kampus",
-      period: "Sep 2022 - Jan 2023",
-      location: "Kampus",
+      role: "Peserta Latihan Dasar Kepemimpinan",
+      companyOrOrg: "LDKK (Latihan Dasar Kedisiplinan dan Kepemimpinan)",
+      type: "Organisasi",
+      period: "2022",
+      location: "Kampus Unjani",
       responsibilities: [
-        "Membimbing lebih dari 70 mahasiswa dalam praktikum HTML, CSS, JavaScript, dan PHP/MySQL.",
-        "Menilai tugas mingguan, proyek akhir mahasiswa, serta memberikan sesi konsultasi debugging kode.",
+        "Mengikuti program Latihan Dasar Kedisiplinan dan Kepemimpinan (LDKK) sebagai bagian dari pengembangan karakter mahasiswa.",
+        "Melatih kemampuan kepemimpinan, kedisiplinan, dan kerja sama tim.",
       ],
     },
   ] as ExperienceItem[],
 };
-
